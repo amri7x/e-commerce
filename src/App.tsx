@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router"
 import { Layout } from "./components/Layout"
-import { listProductsLoader } from "./schema/productsSchema"
+import { listProductsLoader } from "./loaders/productsLoader"
 
 const router = createBrowserRouter([
     {

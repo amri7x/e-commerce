@@ -5,6 +5,11 @@
     color-scheme: light;
     --app-bg: rgb(214, 211, 211);
     --app-text: black;
+    --hover-app-bg: rgb(235, 232, 232);
+}
+
+:root {
+    box-sizing: border-box;
 }
 
 .dark{
@@ -16,4 +21,6 @@
 @theme inline {
     --color-app-bg: var(--app-bg);
     --color-app-text: var(--app-text);
+    --color-hover-app-bg: var(--hover-app-bg);
+
 }
