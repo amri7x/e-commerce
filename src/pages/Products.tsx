@@ -1,9 +1,15 @@
-import { useLoaderData } from "react-router"
+import { 
+    useLoaderData,
+    useSearchParams
+} from "react-router"
 import { listProductsLoader } from "../loaders/productsLoader"
 import { ProductCard } from "../components/ProductCard"
 
 export const Products = () => {
     const products = useLoaderData<typeof listProductsLoader>()
+    const [searchParams] = useSearchParams()
+    const selectedCategory = searchParams.get('categor') ?? ""
+    console.log(selectedCategory)
 
     return(
         <main className="mx-3">
