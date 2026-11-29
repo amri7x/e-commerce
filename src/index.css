@@ -16,11 +16,11 @@
     color-scheme: dark;
     --app-bg: black;
     --app-text: white;
+    --hover-app-bg: rgba(0, 0, 0, 0.132);
 }
 
 @theme inline {
     --color-app-bg: var(--app-bg);
     --color-app-text: var(--app-text);
     --color-hover-app-bg: var(--hover-app-bg);
-
 }
