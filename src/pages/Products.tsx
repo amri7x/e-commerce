@@ -39,8 +39,8 @@ export const Products = () => {
             >
                 <option value="">All Categories</option>
                 {
-                    categoryList.map(product =>
-                        <option key={product} value={product}>{product}</option>
+                    categoryList.map(category =>
+                        <option key={category} value={category}>{category}</option>
                     )
                 }
             </select>
