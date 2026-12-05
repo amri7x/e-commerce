@@ -18,7 +18,7 @@ const invalidApiData = () =>
 const invalidResponse = (
     response: Response
 ) =>
-    new Response("Fetcing failed", {
+    new Response("Fetching failed", {
         status: response.status,
         statusText: response.statusText
     })

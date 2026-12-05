@@ -7,23 +7,48 @@ import { ProductCard } from "../components/ProductCard"
 
 export const Products = () => {
     const products = useLoaderData<typeof listProductsLoader>()
-    const [searchParams] = useSearchParams()
+    const [searchParams, setSearchParams] = useSearchParams()
     const selectedCategory = searchParams.get('category') ?? ""
-
+    const categoryList = [...new Set(products.map(product => product.category))]
+    
+    const filteredProducts = products.filter(product => {
+        if(!selectedCategory){
+            return true
+        }
+        
+        return product.category === selectedCategory
+    })
+    
     return(
         <main className="mx-3">
             <select
                 value={selectedCategory}
-                onChange={ e => (e.target.value)}
+                onChange={ e => {
+                    const newCategory = e.target.value
+                    const params = new URLSearchParams(searchParams)
+
+                    if(newCategory){
+                        params.set("category", newCategory)
+                    } else {
+                        params.delete("category")
+                    }
+
+                    setSearchParams(params)
+                }
+            }
             >
                 <option value="">All Categories</option>
-                <option value="beauty">Beauty</option>
+                {
+                    categoryList.map(product =>
+                        <option key={product} value={product}>{product}</option>
+                    )
+                }
             </select>
             <div
                 className="grid grid-cols-6 gap-3 mt-3"
             >
                 {
-                    products.map(product =>
+                    filteredProducts.map(product =>
                         <ProductCard
                             product={product}
                             key={product.id}
