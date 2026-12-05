@@ -14,6 +14,15 @@ const invalidApiData = () =>
         statusText: 'Bad Gateway'
     })
 
+//create variable response
+const invalidResponse = (
+    response: Response
+) =>
+    new Response("Fetcing failed", {
+        status: response.status,
+        statusText: response.statusText
+    })
+
 //create variable readJson(response)
 const readJson = (
     response: Response
@@ -30,10 +39,7 @@ export const listProductsLoader = async ({
 
     //http status check
     if(!response.ok){
-        throw new Response("", {
-            status: response.status,
-            statusText: response.statusText
-        })
+        throw invalidResponse(response)
     }
 
     //zod runtime validation, listProductsSchema(listProducts)
