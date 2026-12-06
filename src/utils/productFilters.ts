@@ -2,7 +2,7 @@ import {
     type DetailProduct,
 } from "../schema/productsSchema"
 
-export const categories = (
+export const getUniqueCategories = (
     products: DetailProduct[]
 ): string[] => [...new Set(products.map(product => product.category))]
 

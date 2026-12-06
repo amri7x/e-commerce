@@ -5,7 +5,7 @@ import {
 import { listProductsLoader } from "../loaders/productsLoader"
 import { ProductCard } from "../components/ProductCard"
 import { 
-    categories,
+    getUniqueCategories,
     filterProducts
 } from "../utils/productFilters.ts"
 
@@ -13,7 +13,7 @@ export const Products = () => {
     const products = useLoaderData<typeof listProductsLoader>()
     const [searchParams, setSearchParams] = useSearchParams()
     const selectedCategory = searchParams.get('category') ?? ""
-    const categoryList = categories(products)
+    const categoryList = getUniqueCategories(products)
     const filteredProducts = filterProducts(products, selectedCategory)
     
     return(
