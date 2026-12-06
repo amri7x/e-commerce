@@ -4,20 +4,17 @@ import {
 } from "react-router"
 import { listProductsLoader } from "../loaders/productsLoader"
 import { ProductCard } from "../components/ProductCard"
+import { 
+    categories,
+    filterProducts
+} from "../utils/productFilters.ts"
 
 export const Products = () => {
     const products = useLoaderData<typeof listProductsLoader>()
     const [searchParams, setSearchParams] = useSearchParams()
     const selectedCategory = searchParams.get('category') ?? ""
-    const categoryList = [...new Set(products.map(product => product.category))]
-    
-    const filteredProducts = products.filter(product => {
-        if(!selectedCategory){
-            return true
-        }
-        
-        return product.category === selectedCategory
-    })
+    const categoryList = categories(products)
+    const filteredProducts = filterProducts(products, selectedCategory)
     
     return(
         <main className="mx-3">
