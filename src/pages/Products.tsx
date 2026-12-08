@@ -19,7 +19,11 @@ export const Products = () => {
     const selectedCategory = searchParams.get('category') ?? ""
     const categoryList = getUniqueCategories(products)
     const filteredProducts = filterProducts(products, selectedCategory)
-        
+    const handleCategoryChange = (category: string) => setSearchParams(prev => {
+        const next = new URLSearchParams(prev)
+        next.set("category", category)
+        return next
+    })
 
     return(
         <main className="mx-3">
