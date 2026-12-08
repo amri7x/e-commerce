@@ -21,7 +21,13 @@ export const Products = () => {
     const filteredProducts = filterProducts(products, selectedCategory)
     const handleCategoryChange = (category: string) => setSearchParams(prev => {
         const next = new URLSearchParams(prev)
-        next.set("category", category)
+
+        if(category === ""){
+            next.delete("category")
+        } else {
+            next.set("category", category)
+        }
+
         return next
     })
 
