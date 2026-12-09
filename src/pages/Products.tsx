@@ -6,6 +6,7 @@ import { listProductsLoader } from "../loaders/productsLoader"
 import { ProductCard } from "../components/ProductCard"
 import { 
     getUniqueCategories,
+    getUniqueBrands,
     filterProducts
 } from "../utils/productFilters.ts"
 
@@ -18,6 +19,7 @@ export const Products = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     const selectedCategory = searchParams.get('category') ?? ""
     const categoryList = getUniqueCategories(products)
+    const brandList = getUniqueBrands(products)
     const filteredProducts = filterProducts(products, selectedCategory)
     const handleCategoryChange = (category: string) => setSearchParams(prev => {
         const next = new URLSearchParams(prev)
@@ -30,6 +32,17 @@ export const Products = () => {
 
         return next
     })
+
+    console.log(
+        [...new Set(
+            products
+        .map(product => product.brand)
+    )]
+    .filter(brand => 
+        typeof brand === "string" && 
+        brand !== undefined && 
+        brand.trim() !== "")
+)
 
     return(
         <main className="mx-3">
@@ -49,6 +62,7 @@ export const Products = () => {
                         />
                     )
                 }
+                
             </div>
         </main>
     )
