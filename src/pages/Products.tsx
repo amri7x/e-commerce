@@ -17,9 +17,13 @@ import {
 export const Products = () => {
     const products = useLoaderData<typeof listProductsLoader>()
     const [searchParams, setSearchParams] = useSearchParams()
+    
     const selectedCategory = searchParams.get('category') ?? ""
+    const selectedBrand = searchParams.get("brand") ?? ""
+
     const categoryList = getUniqueCategories(products)
     const brandList = getUniqueBrands(products)
+
     const filteredProducts = filterProducts(products, selectedCategory)
     const handleCategoryChange = (category: string) => setSearchParams(prev => {
         const next = new URLSearchParams(prev)
@@ -34,15 +38,8 @@ export const Products = () => {
     })
 
     console.log(
-        [...new Set(
-            products
-        .map(product => product.brand)
-    )]
-    .filter(brand => 
-        typeof brand === "string" && 
-        brand !== undefined && 
-        brand.trim() !== "")
-)
+        brandList
+    )
 
     return(
         <main className="mx-3">

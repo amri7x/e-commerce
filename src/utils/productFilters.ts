@@ -8,11 +8,11 @@ export const getUniqueCategories = (
 
 export const getUniqueBrands = (
     products: DetailProduct[]
-) => [...new Set(products
+): string[] => [...new Set(products
     .map(product => product.brand))]
-    .filter(brands => 
+    .filter((brands): brands is string => 
         typeof brands === "string" &&
-        brands !== undefined &&
+        // brands !== undefined && //ini tidak perlu kerna undefined bukan string
         brands.trim() !== ""
     )
 
