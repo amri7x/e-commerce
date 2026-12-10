@@ -1,18 +1,38 @@
-import { useTheme } from "../ThemeProvider"
 import { NavLink } from "react-router"
+import { useTheme } from "../ThemeProvider"
 
 export const Header = () => {
-    const { theme, toggleTheme } = useTheme()
+    const {
+            theme,
+            toggleTheme
+    } = useTheme()
+
     return(
-        <header className="flex justify-between">
+        <header className="bg-app-bg flex justify-between mt-1 mx-1 py-2 px-3 rounded-md">
             <div>
-                <h1>E-Commerce</h1>
-                <button onClick={toggleTheme}>{theme === 'dark' ? 'Dark' : 'Light'}Mode</button>
+                <h1>MORA</h1>
+                <button
+                    className=""
+                    onClick={toggleTheme}
+                >
+                    {theme === 'dark' ? "DARK" : "LIGHT"} Mode
+                </button>
             </div>
-            <nav className="flex gap-3 mx-3 p-3">
-                <NavLink to="/">Home</NavLink>
-                <NavLink to="products">Products</NavLink>
-                <NavLink to="calculator">Calculator</NavLink>
+            <nav className="flex justify-around gap-3 my-auto">
+                <NavLink
+                    to={{
+                        pathname: "."
+                    }}
+                >
+                    Home
+                </NavLink>
+                <NavLink
+                    to={{
+                        pathname: "/products"
+                    }}
+                >
+                    Products
+                </NavLink>
             </nav>
         </header>
     )

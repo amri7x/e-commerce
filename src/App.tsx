@@ -1,7 +1,6 @@
-import { createBrowserRouter, RouterProvider } from "react-router"
+import { createBrowserRouter, RouterProvider, type ShouldRevalidateFunctionArgs } from "react-router"
 import { Layout } from "./components/Layout"
-import { listProductsLoader, detailProductLoader } from "./loaders/productsLoader"
-import { ErrorBoundary } from "./components/ErrorBoundary"
+import { listProductsLoader } from "./loaders/productsLoader"
 
 const router = createBrowserRouter([
     {
@@ -16,49 +15,39 @@ const router = createBrowserRouter([
                 }
             },
             {
-                path: "products",
+                path: "/products",
                 loader: listProductsLoader,
                 shouldRevalidate: ({
                     currentUrl,
                     nextUrl,
-                    defaultShouldRevalidate,
-                }) => {
-                    const onlySearchChanged =
-                        currentUrl.pathname === nextUrl.pathname &&
-                        currentUrl.search !== nextUrl.search
+                    defaultShouldRevalidate
+                }: ShouldRevalidateFunctionArgs) => {
+                    const samePathname = currentUrl.pathname === nextUrl.pathname
 
-                    return onlySearchChanged ? false : defaultShouldRevalidate
-                },
-                ErrorBoundary: ErrorBoundary,
+                    const getCurrentSearch = new URLSearchParams(currentUrl.searchParams)
+                    const getNextSearch = new URLSearchParams(nextUrl.searchParams)
+
+                    const diffCategory =
+                        currentUrl.searchParams.get("category") !==
+                        nextUrl.searchParams.get("category")
+
+                    getCurrentSearch.delete("category")
+                    getNextSearch.delete("category")
+
+                    const onlyCategoryChange = 
+                        samePathname &&
+                        diffCategory &&
+                        getCurrentSearch.toString() === getNextSearch.toString()
+                    
+                    return onlyCategoryChange ? false : defaultShouldRevalidate
+                } ,
                 lazy: async () => {
                     const { Products } = await import("./pages/Products")
                     return { Component: Products }
-                }
-            },
-            {
-                path: "products/:id",
-                loader: detailProductLoader,
-                ErrorBoundary: ErrorBoundary,
-                lazy: async () => {
-                    const { ProductDetail } = await import("./pages/ProductDetail")
-                    return { Component: ProductDetail }
-                }
-            },
-            {
-                path: "calculator",
-                ErrorBoundary: ErrorBoundary,
-                lazy: async () => {
-                    const { Calculator } = await import("./pages/Calculator")
-                    return { Component: Calculator }
                 }
             }
         ]
     }
 ])
 
-export const App = () => {
-    return(
-        <RouterProvider router={router}>
-            
-        </RouterProvider>
-)}
+export const App = () => <RouterProvider router={router} />

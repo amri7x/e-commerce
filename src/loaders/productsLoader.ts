@@ -1,79 +1,56 @@
-import type { LoaderFunctionArgs } from "react-router"
+import { type LoaderFunctionArgs } from "react-router"
 import {
-  listProductsSchema,
-  detailProductSchema,
-  type DetailProduct
-} from '../features/products/productSchema'
+    type DetailProduct,
+    listProductsSchema
+} from "../schema/productsSchema"
 
-const API_URL = import.meta.env.VITE_API_URL
+//API URL
+const API_URL = "https://dummyjson.com/products"
 
-export const invalidApiData = () => new Response("Invalid data product recived", {
-  status: 502,
-  statusText: 'Bad Gateway'
-})
+//create variable catch error
+const invalidApiData = () => 
+    new Response('Invalid API data', {
+        status: 502,
+        statusText: 'Bad Gateway'
+    })
 
-export const readJson = async (
-  response: Response
-): Promise<unknown> => {
-  try {
-    return await response.json()
-  } catch {
-    throw invalidApiData()
-  }
-}
+//create variable response
+const invalidResponse = (
+    response: Response
+) =>
+    new Response("Fetching failed", {
+        status: response.status,
+        statusText: response.statusText
+    })
 
+//create variable readJson(response)
+const readJson = (
+    response: Response
+): Promise<unknown> => response.json()
+
+//create loaderData listProductsLoader({request})
 export const listProductsLoader = async ({
-  request}: LoaderFunctionArgs
-): Promise<DetailProduct[]> => {
-  const response = await fetch(`${API_URL}/?limit=0`, {
-    signal: request.signal
-  })
-
-  if (!response.ok){
-    throw new Response('Failed to load data product', {
-      status: response.status,
-      statusText: response.statusText
+    request
+}: LoaderFunctionArgs ): Promise<DetailProduct[]> => {
+    //fetching API server
+    const response = await fetch(`${API_URL}?limit=0`,{
+        signal: request.signal
     })
-  }
 
-  const result = listProductsSchema.safeParse(await readJson(response))
+    //http status check
+    if(!response.ok){
+        throw invalidResponse(response)
+    }
 
-  if (!result.success){
-    throw invalidApiData()
-  }
+    //zod runtime validation, listProductsSchema(listProducts)
+    const result = listProductsSchema.safeParse(
+        await readJson(response)
+    )
 
-  return result.data.products
-}
+    //result checking
+    if(!result.success){
+        throw invalidApiData()
+    }
 
-export const detailProductLoader = async ({
-  request,
-  params}: LoaderFunctionArgs
-): Promise<DetailProduct> => {
-  const { id } = params
-
-  if (!id){
-    throw new Response('Product id is required', {
-      status: 400,
-      statusText: 'Bad Request'
-    })
-  }
-
-  const response = await fetch(`${API_URL}/${id}`, {
-    signal: request.signal
-  })
-
-  if (!response.ok){
-    throw new Response("Product is not found", {
-      status: response.status,
-      statusText: response.statusText
-    })
-  }
-
-  const result = detailProductSchema.safeParse(await readJson(response))
-
-  if (!result.success){
-    throw invalidApiData()
-  }
-
-  return result.data
+    return result.data.products
 }
