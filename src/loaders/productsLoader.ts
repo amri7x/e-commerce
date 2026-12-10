@@ -5,7 +5,7 @@ import {
   type DetailProduct
 } from '../features/products/productSchema'
 
-const API_URL = import.meta.env.VITE_API_URL
+const API_URL = "https://dummyjson.com/products"
 
 export const invalidApiData = () => new Response("Invalid data product recived", {
   status: 502,
