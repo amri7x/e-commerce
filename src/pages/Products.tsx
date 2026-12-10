@@ -6,7 +6,7 @@ import { listProductsLoader } from "../loaders/productsLoader"
 import { ProductCard } from "../components/ProductCard"
 import { 
     getUniqueCategories,
-    getUniqueBrands,
+    updateCategoryFilter,
     filterProducts
 } from "../utils/productFilters.ts"
 
@@ -21,22 +21,10 @@ export const Products = () => {
     const selectedCategory = searchParams.get('category') ?? ""
 
     const categoryList = getUniqueCategories(products)
-    const brandList = getUniqueBrands(products)
-
-    console.log(brandList)
 
     const filteredProducts = filterProducts(products, selectedCategory)
-    const handleCategoryChange = (category: string) => setSearchParams(prev => {
-        const next = new URLSearchParams(prev)
 
-        if(category === ""){
-            next.delete("category")
-        } else {
-            next.set("category", category)
-        }
-
-        return next
-    })
+    const handleCategoryChange = (category: string) => setSearchParams(updateCategoryFilter(products, searchParams, category))
 
     return(
         <main className="mx-3">
