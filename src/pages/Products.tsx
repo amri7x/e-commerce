@@ -19,7 +19,6 @@ export const Products = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     
     const selectedCategory = searchParams.get('category') ?? ""
-    const selectedBrand = searchParams.get("brand") ?? ""
 
     const categoryList = getUniqueCategories(products)
     const brandList = getUniqueBrands(products)
@@ -36,10 +35,6 @@ export const Products = () => {
 
         return next
     })
-
-    console.log(
-        brandList
-    )
 
     return(
         <main className="mx-3">

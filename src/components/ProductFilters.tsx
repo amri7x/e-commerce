@@ -1,16 +1,12 @@
 type ProductFiltersProps = {
     categories: string[]
-    brands: string[]
     selectedCategory: string
-    selectedBrand: string
     onCategoryChange: (category: string) => void
 }
 
 export const ProductFilters = ({
     categories,
-    brands,
     selectedCategory,
-    selectedBrand,
     onCategoryChange
 }: ProductFiltersProps) =>
     <>
@@ -29,10 +25,5 @@ export const ProductFilters = ({
                     </option>
                 )
             }
-        </select>
-        <select
-            value={selectedBrand}
-        >
-
         </select>
     </>
