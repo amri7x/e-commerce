@@ -23,6 +23,8 @@ export const Products = () => {
     const categoryList = getUniqueCategories(products)
     const brandList = getUniqueBrands(products)
 
+    console.log(brandList)
+
     const filteredProducts = filterProducts(products, selectedCategory)
     const handleCategoryChange = (category: string) => setSearchParams(prev => {
         const next = new URLSearchParams(prev)
