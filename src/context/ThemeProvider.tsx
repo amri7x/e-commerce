@@ -1,0 +1,30 @@
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useState
+} from "react"
+
+type ThemePreference = "system" | "light" | "dark"
+
+type ResolvedTheme = "light" | "dark"
+
+type ThemeContextValue = {
+    theme: ThemePreference
+    resolvedTheme: ResolvedTheme
+    setThemePreference: (theme: ThemePreference) => void
+}
+
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
+
+const STORAGE_KEY = "mora-theme"
+
+const getInitialTheme = (): ThemePreference => {
+    const savedTheme = localStorage.getItem(STORAGE_KEY)
+
+    if(savedTheme === "light" || savedTheme === "dark"){
+        return savedTheme
+    }
+
+    return "system"
+}
