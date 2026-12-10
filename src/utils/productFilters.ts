@@ -37,7 +37,6 @@ export const updateCategoryFilter = (
     category: string
 ): URLSearchParams => {
     const next = new URLSearchParams(prev)
-    next.set("category", category)
 
     if(category){
         next.set("category", category)
