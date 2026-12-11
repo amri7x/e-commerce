@@ -28,3 +28,11 @@ const getInitialTheme = (): ThemePreference => {
 
     return "system"
 }
+
+const getSystemTheme = (): ResolvedTheme => {
+    if(typeof window === "undefined") return "light"
+
+    const resultSystemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+
+    return resultSystemTheme.matches ? "dark" : "light"
+}
