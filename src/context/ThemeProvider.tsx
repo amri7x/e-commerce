@@ -1,7 +1,6 @@
 import {
     createContext,
-    useContext,
-    useEffect,
+    type ReactNode,
     useState
 } from "react"
 
@@ -35,4 +34,16 @@ const getSystemTheme = (): ResolvedTheme => {
     const resultSystemTheme = window.matchMedia("(prefers-color-scheme: dark)")
 
     return resultSystemTheme.matches ? "dark" : "light"
+}
+
+export const ThemeProvider = ({
+    children
+}: {
+    children : ReactNode
+}) => {
+    const [theme, setTheme] = useState<ThemePreference>(getInitialTheme)
+    const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme)
+
+    const resolvedTheme =
+    theme === "system" ? systemTheme : theme
 }
