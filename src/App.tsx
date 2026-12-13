@@ -1,9 +1,10 @@
 export const App = () => {
-    const result = window.matchMedia(
-  "(prefers-color-scheme: dark)"
-)
+    const mediaQuery = window.matchMedia(
+    "(prefers-color-scheme: light)"
+    )
 
-console.log(result)
+    console.log(mediaQuery)
+    
     return(
         <></>
     )

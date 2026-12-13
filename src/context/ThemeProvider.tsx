@@ -1,7 +1,8 @@
 import {
     createContext,
     type ReactNode,
-    useState
+    useState,
+    useEffect
 } from "react"
 
 type ThemePreference = "system" | "light" | "dark"
@@ -46,4 +47,33 @@ export const ThemeProvider = ({
 
     const resolvedTheme =
     theme === "system" ? systemTheme : theme
+
+    useEffect(()=>{
+        const root = document.documentElement
+
+        if(theme === "system"){
+            root.removeAttribute("data-theme")
+        } else {
+            root.dataset.theme = theme
+        }
+
+    },[theme])
+
+    useEffect(() => {
+        if (theme !== "system") return
+
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+
+        const handleChange = (e: MediaQueryListEvent) => {
+            setSystemTheme(e.matches ? "dark" : "light")
+        }
+
+        setSystemTheme(mediaQuery.matches ? "dark" : "light")
+
+        mediaQuery.addEventListener("change", handleChange)
+
+        
+        
+    }, [theme])
+
 }
