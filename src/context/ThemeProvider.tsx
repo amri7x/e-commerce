@@ -72,8 +72,28 @@ export const ThemeProvider = ({
 
         mediaQuery.addEventListener("change", handleChange)
 
-        
-        
+        return () => mediaQuery.removeEventListener("change", handleChange)
+
     }, [theme])
 
+    const setThemePreference = (nextTheme: ThemePreference) => {
+        setTheme(nextTheme)
+
+    try {
+        if(nextTheme === "system"){
+            localStorage.removeItem(STORAGE_KEY)
+        } else {
+            localStorage.setItem(STORAGE_KEY, nextTheme)
+        }
+    } catch {
+
+    }
+
+    }
+
+    return(
+            <ThemeContext.Provider value={{theme, resolvedTheme, setThemePreference}}>
+            {children}
+            </ThemeContext.Provider>
+    )
 }
