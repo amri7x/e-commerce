@@ -2,7 +2,8 @@ import {
     createContext,
     type ReactNode,
     useState,
-    useEffect
+    useEffect,
+    useContext
 } from "react"
 
 type ThemePreference = "system" | "light" | "dark"
@@ -79,16 +80,15 @@ export const ThemeProvider = ({
     const setThemePreference = (nextTheme: ThemePreference) => {
         setTheme(nextTheme)
 
-    try {
-        if(nextTheme === "system"){
-            localStorage.removeItem(STORAGE_KEY)
-        } else {
-            localStorage.setItem(STORAGE_KEY, nextTheme)
+        try {
+            if(nextTheme === "system"){
+                localStorage.removeItem(STORAGE_KEY)
+            } else {
+                localStorage.setItem(STORAGE_KEY, nextTheme)
+            }
+        } catch {
+
         }
-    } catch {
-
-    }
-
     }
 
     return(
@@ -96,4 +96,14 @@ export const ThemeProvider = ({
             {children}
             </ThemeContext.Provider>
     )
+}
+
+export const useTheme = () => {
+    const context = useContext(ThemeContext)
+
+    if(context === undefined){
+        throw new Error("useTheme should be used inside ThemeProvider")
+    }
+
+    return context
 }
