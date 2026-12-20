@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+:root{
+    --color-background: #ffffff;
+    --color-foreground: #000000;
+    --color-surface: #b1b1b1;
+    --color-border: #000000;
+    --color-muted: #959595;
+}
+
+:root[data-theme="dark"]{
+    --color-background: #000000;
+    --color-foreground: #ffffff;
+    --color-surface: #000000;
+    --color-border: #b1b1b1;
+    --color-muted: #959595;
+}
+
+body {
+    background-color: var(--color-background);
+}
+
+@theme inline {
+    --color-background: var(--color-background);
+    --color-foreground: var(--color-foreground);
+    --color-surface: var(--color-surface);
+    --color-border: var(--color-border);
+    --color-muted: var(--color-muted);
+}
+
+@media (prefers-color-scheme: dark){
+    :root:not([data-theme]){
+        background-color: #000000;
+    }
+}

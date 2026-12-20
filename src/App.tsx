@@ -7,6 +7,8 @@ export const App = () => {
     setThemePreference("dark")
     console.log(window.matchMedia("(prefers-color-scheme: dark)"))
     return(
-        <></>
+        <div className="w-200">
+            <p className="text-foreground">test</p>
+        </div>
     )
 }
