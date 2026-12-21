@@ -8,6 +8,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      try{
+        const STORAGE_KEY = "mora-theme"
+        const savedTheme = localStorage.getItem(STORAGE_KEY)
+
+        if(savedTheme === "dark" || savedTheme === "light"){
+          document.documentElement.dataset.theme = savedTheme
+        }
+
+      } catch {
+
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
