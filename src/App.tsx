@@ -4,7 +4,7 @@ export const App = () => {
     const {theme, setThemePreference, resolvedTheme} = useTheme()
     console.log(theme)
     console.log(resolvedTheme)
-    setThemePreference("dark")
+    setThemePreference("system")
     console.log(window.matchMedia("(prefers-color-scheme: dark)"))
     return(
         <div className="w-200">
